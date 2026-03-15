@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notre Temps Ensemble</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0b0b0b;
+font-family:Arial, sans-serif;
+color:white;
+}
+
+.container{
+background:#121212;
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,50,80,0.3);
+text-align:center;
+width:90%;
+max-width:420px;
+border:1px solid rgba(255,70,100,0.4);
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:25px;
+font-size:24px;
+}
+
+.timer{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.box{
+background:#1c1c1c;
+padding:15px;
+border-radius:12px;
+border:1px solid rgba(255,70,100,0.3);
+}
+
+.number{
+font-size:26px;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+.label{
+font-size:12px;
+color:#bbb;
+}
+.nav{
+margin-top:30px;
+}
+
+button{
+background:#ff4d6d;
+border:none;
+padding:12px 25px;
+border-radius:20px;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff1f4b;
+transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Notre temps ensemble ❤️</h1>
+
+<div class="timer">
+
+<div class="box">
+<div id="years" class="number">0</div>
+<div class="label">Années</div>
+</div>
+
+<div class="box">
+<div id="months" class="number">0</div>
+<div class="label">Mois</div>
+</div>
+
+<div class="box">
+<div id="days" class="number">0</div>
+<div class="label">Jours</div>
+</div>
+
+<div class="box">
+<div id="hours" class="number">0</div>
+<div class="label">Heures</div>
+</div>
+
+<div class="box">
+<div id="minutes" class="number">0</div>
+<div class="label">Minutes</div>
+</div>
+
+<div class="box">
+<div id="seconds" class="number">0</div>
+<div class="label">Secondes</div>
+</div>
+
+</div>
+
+<div class="nav">
+<button onclick="goNext()">Continuer ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+const startDate = new Date("2026-01-14T01:15:00"); 
+
+function updateTimer(){
+
+const now = new Date();
+let diff = now - startDate;
+
+let seconds = Math.floor(diff/1000);
+let minutes = Math.floor(seconds/60);
+let hours = Math.floor(minutes/60);
+let days = Math.floor(hours/24);
+
+let years = Math.floor(days/365);
+days = days % 365;
+
+let months = Math.floor(days/30);
+days = days % 30;
+
+hours = hours % 24;
+minutes = minutes % 60;
+seconds = seconds % 60;
+
+document.getElementById("years").textContent = years;
+document.getElementById("months").textContent = months;
+document.getElementById("days").textContent = days;
+document.getElementById("hours").textContent = hours;
+document.getElementById("minutes").textContent = minutes;
+document.getElementById("seconds").textContent = seconds;
+
+}
+
+setInterval(updateTimer,1000);
+
+function goNext(){
+window.location.href="page4.html";
+}
+
+</script>
+
+</body>
+</html>

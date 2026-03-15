@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b0b;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 80px;
+            color: #ff4d6d;
+            animation: pulse 1.8s infinite ease-in-out;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 20px #ff4d6d; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            background: rgba(255, 77, 109, 0.1);
+            border: 2px solid #ff4d6d;
+            border-radius: 30px;
+            padding: 30px 25px;
+            margin: 30px 0;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .message p {
+            margin: 15px 0;
+        }
+
+        .message p:first-child {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff4d6d;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 15px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            box-shadow: 0 0 25px #ff4d6d;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff3355;
+            transform: scale(1.08);
+            box-shadow: 0 0 40px #ff4d6d;
+        }
+
+        .small-note {
+            margin-top: 35px;
+            color: #aaa;
+            font-size: 1rem;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .small-note i {
+            color: #ff4d6d;
+            font-style: normal;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .heart {
+                font-size: 70px;
+            }
+            .message {
+                font-size: 1.1rem;
+                padding: 20px 15px;
+            }
+            .message p:first-child {
+                font-size: 1.3rem;
+            }
+            .btn {
+                font-size: 1.3rem;
+                padding: 12px 40px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Bienvenue, ma chérie ❤️</h1>
+
+        <div class="message">
+            <p>À ma princesse,</p>
+            <p>Ce site est un petit cadeau rien que pour toi.<br>Chaque page est imprégnée de tout mon amour.</p>
+            <p>J'espère que chaque mot te fera sourire,<br>comme tu illuminés ma vie chaque jour.</p>
+            <p>Je t'aime infiniment.</p>
+        </div>
+
+        <a href="page3.html" class="btn">Entrer</a>
+
+        <div class="small-note">
+            <i>❤️</i> Fait avec tout mon cœur pour toi <i>❤️</i>
+        </div>
+    </div>
+
+
+    <script>
+        (function() {
+
+            document.body.style.opacity = 0;
+            document.body.style.transition = 'opacity 1s';
+            window.addEventListener('load', () => {
+                document.body.style.opacity = 1;
+            });
+        })();
+    </script>
+</body>
+</html>

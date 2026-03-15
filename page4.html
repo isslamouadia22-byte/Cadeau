@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos souvenirs</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #121212;
+            border: 1px solid rgba(255, 70, 100, 0.4);
+            border-radius: 20px;
+            padding: 35px;
+            font-size: 18px;
+            line-height: 1.6;
+            box-shadow: 0 0 20px rgba(255, 70, 100, 0.25);
+            transition: opacity 0.8s;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .continue-btn {
+            background: #ff4d6d;
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 70, 100, 0.5);
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .continue-btn:hover {
+            background: #ff3355;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 70, 100, 0.8);
+        }
+        @media (max-width: 600px) {
+            .card {
+                font-size: 16px;
+                padding: 25px;
+            }
+            .continue-btn {
+                font-size: 16px;
+                padding: 10px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Nos souvenirs ❤️</h1>
+        <div id="memoryCard" class="card"></div>
+        <button id="continueBtn" class="continue-btn">Continuer</button>
+    </div>
+    <script>
+        const memories = [
+            "Le jour où nous avons avoué notre amour l'un pour l'autre.",
+            "Les longues nuits où nous parlions pendant des heures et où nous riions ensemble.",
+            "Les moments où nous prenions soin l'un de l'autre quand nous étions fatigués ou tristes.",
+            "Le jour où tu m'as dit que tu trouvais ta paix seulement avec moi."
+        ];
+        const finalMemory = "Et enfin le plus beau souvenir... c'est que je t'ai rencontrée et que tu es entrée dans ma vie ❤️";
+        let index = 0;
+        const card = document.getElementById("memoryCard");
+        const continueBtn = document.getElementById("continueBtn");
+        let autoInterval = setInterval(showNextMemory, 3800);
+        function showNextMemory() {
+            if (index < memories.length) {
+                card.style.opacity = 0;
+                setTimeout(() => {
+                    card.textContent = memories[index];
+                    card.style.opacity = 1;
+                    index++;
+                }, 400);
+            } else {
+                card.textContent = finalMemory;
+                clearInterval(autoInterval);
+            }
+        }
+        continueBtn.addEventListener("click", function() {
+            window.location.href = "page2.html";
+        });
+        card.textContent = memories[0];
+        index = 1;
+    </script>
+</body>
+</html>

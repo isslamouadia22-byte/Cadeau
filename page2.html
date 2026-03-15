@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Une lettre pour toi</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b0b0b;
+color:white;
+font-family:Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+
+width:90%;
+max-width:600px;
+background:#121212;
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,70,100,0.3);
+border:1px solid rgba(255,70,100,0.3);
+
+}
+
+h1{
+color:#ff4d6d;
+text-align:center;
+margin-bottom:25px;
+}
+
+#text{
+
+line-height:1.7;
+font-size:18px;
+color:#ddd;
+min-height:200px;
+
+}
+
+.nav{
+text-align:center;
+margin-top:30px;
+}
+
+button{
+
+background:#ff4d6d;
+border:none;
+padding:12px 25px;
+border-radius:20px;
+color:white;
+font-size:15px;
+cursor:pointer;
+
+}
+
+button:hover{
+background:#ff1f4b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Pour toi ❤️</h1>
+
+<div id="text"></div>
+
+<div class="nav">
+
+</div>
+
+</div>
+
+<script>
+
+const message = `
+
+Depuis le jour où nos cœurs se sont rapprochés,
+ma vie a changé d'une manière que je ne peux même pas décrire complètement.
+
+Chaque jour avec toi est un cadeau.
+Chaque message, chaque sourire, chaque moment partagé
+est devenu une petite lumière dans ma vie.
+
+Peut-être que deux mois semblent peu pour certaines personnes,
+mais pour moi, ce temps a déjà rempli mon cœur
+de souvenirs précieux et de sentiments sincères.
+
+Tu es devenue quelqu'un de très spécial pour moi.
+Ta présence rend mes journées plus belles,
+et même les moments simples deviennent extraordinaires.
+
+Je ne sais pas ce que l'avenir nous réserve,
+mais ce que je sais, c'est que je suis reconnaissant
+de t'avoir rencontrée.
+
+Merci d'être entrée dans ma vie,
+merci pour ta gentillesse,
+ton sourire,
+et tout ce qui fait que tu es toi.
+
+Et aujourd'hui,
+je veux juste te dire quelque chose de simple
+mais qui vient du fond de mon cœur :
+
+Je suis vraiment heureux de t'avoir dans ma vie,je t'aime. ❤️
+Isslam OUADIA à Fatima zahra ESSOUAL 
+`;
+
+let index = 0;
+
+function typeWriter(){
+
+if(index < message.length){
+
+document.getElementById("text").innerHTML += message.charAt(index);
+index++;
+
+setTimeout(typeWriter,90);
+
+}
+
+}
+
+typeWriter();
+
+function nextPage(){
+
+window.location.href="page4.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
